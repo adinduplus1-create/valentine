@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Chisom ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff4d6d, #ffb3c1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+/* Floating Hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+.card {
+  background: white;
+  width: 90%;
+  max-width: 350px;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  z-index: 10;
+}
+
+h1 {
+  color: #ff4d6d;
+  font-size: 24px;
+}
+
+p {
+  font-size: 18px;
+}
+
+.from {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #777;
+}
+
+.buttons {
+  margin-top: 20px;
+  position: relative;
+  height: 120px;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  position: absolute;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+  left: 15%;
+  bottom: 20px;
+}
+
+#noBtn {
+  background: #ccc;
+  color: black;
+  right: 15%;
+  bottom: 20px;
+}
+
+/* Screenshot Button */
+#shotBtn {
+  margin-top: 15px;
+  background: #ffb3c1;
+  color: black;
+  position: static;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5b63c76d5d.mp3?filename=romantic-ambient-110397.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="capture">
+  <h1>Hi Chisom ❤️</h1>
+  <p>Will you be my Valentine?</p>
+  <div class="from">From: Plus 💕</div>
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 😏</button>
+  </div>
+
+  <button id="shotBtn">📸 Screenshot This Moment</button>
+</div>
+
+<!-- Screenshot Library -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const music = document.getElementById("bgMusic");
+const shotBtn = document.getElementById("shotBtn");
+
+// Start music after user interaction (mobile requirement)
+document.body.addEventListener("click", () => {
+  if (music.paused) {
+    music.play();
+  }
+}, { once: true });
+
+// Move NO button
+noBtn.addEventListener("touchstart", moveButton);
+noBtn.addEventListener("mouseover", moveButton);
+
+function moveButton() {
+  const card = document.querySelector(".card");
+  const maxX = card.clientWidth - noBtn.offsetWidth;
+  const maxY = card.clientHeight - noBtn.offsetHeight;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+// YES button action
+yesBtn.addEventListener("click", () => {
+  document.body.innerHTML = `
+    <div style="
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      background:linear-gradient(135deg, #ff4d6d, #ffb3c1);
+      font-family:Comic Sans MS, cursive;
+      text-align:center;
+      color:white;
+      padding:20px;
+    ">
+      <h1>YAYYYY 😍❤️<br>Chisom is my Valentine!<br><br>Love always,<br>Plus 💕</h1>
+    </div>
+  `;
+});
+
+// Floating Hearts Generator
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerText = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+  heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 7000);
+}
+
+setInterval(createHeart, 500);
+
+// Screenshot function
+shotBtn.addEventListener("click", () => {
+  html2canvas(document.getElementById("capture")).then(canvas => {
+    const link = document.createElement("a");
+    link.download = "Chisom_Valentine_From_Plus.png";
+    link.href = canvas.toDataURL();
+    link.click();
+  });
+});
+</script>
+
+</body>
+</html>
